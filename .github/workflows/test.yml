@@ -1,0 +1,78 @@
+name: Test
+
+# Untrusted public PR lane. Runs only on ephemeral GitHub-hosted runners.
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Xcode
+        uses: maxim-lobanov/setup-xcode@v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      - name: Run tests
+        # Private CI runs the full suite with the golden corpus, daemon
+        # fixtures and scripts. Keep self-contained cases in this public lane.
+        run: |
+          xcodebuild test \
+            -project Pinemeter.xcodeproj \
+            -scheme Pinemeter \
+            -configuration Debug \
+            -skip-testing:PinemeterTests/MenuBarIconSnapshotTests \
+            -skip-testing:PinemeterTests/BrokerViewSnapshotTests \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_healthDocumentPolicyKeysCannotChangeLocalDeclarations \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_officialDocumentPersistsDemotesPickAndAppearsInStatus \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_304FailureRejectionStaleCopyAndEqualSequenceKeepLastGood \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_forcedRefreshStillHonorsBrokerAndPolicySwitches \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_bootstrapAndSixHourClockFetchIndependentOfPresets \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_bootstrapLoadsLastGoodBeforeFetchFailure \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_sixHourTickDoesNotSkipAfterSlowBootstrapFetch \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_overlappingRefreshesCoalesceWithoutLosingDocument \
+            -skip-testing:PinemeterTests/AppModelModelHealthTests/test_customPresetManifestHealthChangesNeitherStoredHealthNorPick \
+            -skip-testing:PinemeterTests/BrokerAuditStoreTests/testResidencyLegacyAndRouteClassDecodeLenient \
+            -skip-testing:PinemeterTests/BrokerAuditStoreTests/testOutcomeLegacyV4StillLoadsWithoutRewrite \
+            -skip-testing:PinemeterTests/BrokerAuditStoreTests/testAuditRetentionRestartAndTransactionalWriteFailure \
+            -skip-testing:PinemeterTests/BrokerDemandForecastTests/test_demandForecastVectorsNeverCheaperOnRingEviction \
+            -skip-testing:PinemeterTests/BrokerHealthDocumentTests/test_releaseKeysRejectGoldenDocument \
+            -skip-testing:PinemeterTests/BrokerHealthDocumentTests/test_everyCommittedHealthFixture \
+            -skip-testing:PinemeterTests/BrokerHealthStoreTests \
+            -skip-testing:PinemeterTests/BrokerModelHealthViewTests/test_scoreSnapshot_currentDocumentPartitionsOrderLikePick \
+            -skip-testing:PinemeterTests/BrokerModelHealthViewTests/test_scoreSnapshot_expiredDocumentIsOutOfDateAndDemotesNothing \
+            -skip-testing:PinemeterTests/BrokerModelHealthViewTests/test_scoreSnapshot_optOutKeepsPresetOrderAndReportsOff \
+            -skip-testing:PinemeterTests/BrokerModelHealthViewTests/test_scoreSnapshot_roleScopedDemotionOnlyListsThisRole \
+            -skip-testing:PinemeterTests/BrokerModelHealthViewTests/test_snapshotSourceDateIsTheCalendarDayAnchoredAtUTCMidnight \
+            -skip-testing:PinemeterTests/BrokerOutcomeStoreTests/test_savedReceiptInvariantFixtures \
+            -skip-testing:PinemeterTests/BrokerOutcomeStoreTests/test_savedReceiptOwnerIsRequiredForReadback \
+            -skip-testing:PinemeterTests/BrokerOutcomeStoreTests/test_legacyOwnerlessReceiptKeepsCanonicalDecisionLookup \
+            -skip-testing:PinemeterTests/BrokerPoolPricingTests/test_shortHistoryDemand_reproducesEveryCommittedDecision \
+            -skip-testing:PinemeterTests/BrokerScoringTests/test_materializedDerivedTables_reproduceEveryCommittedDecision \
+            -skip-testing:PinemeterTests/BrokerServiceTests/testHealthSnapshotUsesEachPickTimestampIncludingRecovery \
+            -skip-testing:PinemeterTests/BrokerServiceTests/testHealthStatusMatchesCommittedGoldenCases \
+            -skip-testing:PinemeterTests/BrokerServiceTests/testHealthAgeUsesWholeSecondsAndOverrideIgnoresDemotions \
+            -skip-testing:PinemeterTests/ChatGPTCreditReserveLastKnownTests/test_lastKnown_absentOrEmptyList_keepsTheRecordedBytes_pin \
+            -skip-testing:PinemeterTests/ChatGPTCreditReserveLastKnownTests/test_lastKnown_decisionWithTheKey_decodesOnABuildThatDoesNotKnowIt_pin \
+            -skip-testing:PinemeterTests/GoldenPolicyFixtureTests/test_instanceDisabledModelsCommittedBytes \
+            -skip-testing:PinemeterTests/GoldenReplayTests/test_everyCommittedFixtureReplaysByteForByte \
+            -skip-testing:PinemeterTests/GoldenReplayTests/test_fixtureDirectoryHasNoOrphans \
+            -skip-testing:PinemeterTests/GoldenStoreReadbackTests \
+            -skip-testing:PinemeterTests/HealthDocumentServiceTests/test_compiledURLHeadersTimeoutAndETag \
+            -skip-testing:PinemeterTests/PresetManifestSignatureTests/test_everyCommittedPresetVector \
+            -skip-testing:PinemeterTests/RemotePushBundleTests/testMatchesAllSharedGoFixtures \
+            -skip-testing:PinemeterTests/SSHPreflightTests/testBlockedPreflightMapsToExit77 \
+            -skip-testing:PinemeterTests/SSHPreflightTests/testIntegrationModeReportsBlockedPreflight \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
