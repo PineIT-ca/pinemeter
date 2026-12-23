@@ -1,0 +1,5051 @@
+{
+  "agent_setup" : {
+    "changed_at" : "2026-09-28",
+    "revision" : 2,
+    "summary" : "Roles changed: legal-review added with a quality-gated judgment chain. Re-run the configure prompt so agent instructions pick roles from the broker's status tool."
+  },
+  "attribution" : [
+    "Data: Artificial Analysis (https://artificialanalysis.ai/)"
+  ],
+  "presets" : [
+    {
+      "detail" : "Best model for each job; GPT takes over when Claude runs ahead of pace.",
+      "id" : "B0A5E000-0000-4000-A000-000000000001",
+      "name" : "Balanced",
+      "rules" : {
+        "agent_model_aliases" : {
+          "claude-fable-5" : "fable",
+          "claude-fable-5-1" : "fable",
+          "claude-fable-5-2" : "fable",
+          "claude-haiku-4-5-20251001" : "haiku",
+          "claude-opus-5" : "opus",
+          "claude-opus-5-5" : "opus",
+          "claude-opus-5-6" : "opus",
+          "claude-sonnet-5" : "sonnet",
+          "claude-sonnet-5-5" : "sonnet",
+          "claude-sonnet-5-6" : "sonnet"
+        },
+        "allow_forced_degraded" : {
+
+        },
+        "callers" : {
+          "claude-code" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "native",
+              "codex",
+              "t3"
+            ]
+          },
+          "codex" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "codex",
+              "t3"
+            ]
+          }
+        },
+        "default_instance" : "claudeAgent",
+        "instance_by_model" : {
+          "gpt-5.6-luna" : "codex",
+          "gpt-5.6-sol" : "codex",
+          "gpt-5.6-terra" : "codex",
+          "gpt-6-astra" : "codex",
+          "gpt-6-luna" : "codex",
+          "gpt-6-sol" : "codex",
+          "gpt-6.1-sol" : "codex",
+          "gpt-6.2-astra" : "codex",
+          "gpt-6.2-sol" : "codex",
+          "gpt-6.3-astra" : "codex"
+        },
+        "models" : {
+          "claude-fable-5" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-1" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-2" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-haiku-4-5-20251001" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+
+              ]
+            }
+          },
+          "claude-haiku-5-5" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-5" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "gpt-5.6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-terra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-terra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-astra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.3-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          }
+        },
+        "roles" : {
+          "design" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "execution" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "t3:pi/default"
+          ],
+          "explore" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6-luna"
+            },
+            {
+              "effort" : "low",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "heavy" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "legal-review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "planning" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "research" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "standard" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            }
+          ],
+          "verification" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            }
+          ]
+        },
+        "scoring" : {
+          "latency" : {
+            "claude-fable-5-2" : {
+              "_default" : 27,
+              "xhigh" : 72
+            },
+            "claude-opus-5-6" : {
+              "high" : 17,
+              "medium" : 11,
+              "xhigh" : 28
+            },
+            "claude-sonnet-5-6" : {
+              "high" : 18,
+              "low" : 9,
+              "xhigh" : 43
+            },
+            "gpt-6-luna" : {
+              "medium" : 8
+            },
+            "gpt-6.2-sol" : {
+              "high" : 19,
+              "medium" : 10,
+              "xhigh" : 46
+            },
+            "gpt-6.3-astra" : {
+              "high" : 22,
+              "medium" : 12,
+              "xhigh" : 52
+            }
+          },
+          "roles" : {
+            "design" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "execution" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                },
+                "t3:pi/default" : {
+                  "_default" : 0
+                }
+              }
+            },
+            "explore" : {
+              "floor" : 160,
+              "latency_limit" : 9,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "low" : 460
+                },
+                "gpt-6-luna" : {
+                  "medium" : 160
+                }
+              }
+            },
+            "heavy" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "legal-review" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "planning" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "research" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "review" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "standard" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "verification" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            }
+          }
+        },
+        "thresholds" : {
+          "chatgpt_weekly_pct" : 90,
+          "fable_weekly_pct" : 80,
+          "prefer_expiring_quota" : true,
+          "session_pct" : 90,
+          "sonnet_weekly_pct" : 90,
+          "staleness_seconds" : 1200,
+          "weekly_pct" : 85
+        }
+      },
+      "symbol_name" : "scalemass"
+    },
+    {
+      "detail" : "Cheapest lane that can do the job; ceilings gate early.",
+      "id" : "B0A5E000-0000-4000-A000-000000000002",
+      "name" : "Conserve Quota",
+      "rules" : {
+        "agent_model_aliases" : {
+          "claude-fable-5" : "fable",
+          "claude-fable-5-1" : "fable",
+          "claude-fable-5-2" : "fable",
+          "claude-haiku-4-5-20251001" : "haiku",
+          "claude-opus-5" : "opus",
+          "claude-opus-5-5" : "opus",
+          "claude-opus-5-6" : "opus",
+          "claude-sonnet-5" : "sonnet",
+          "claude-sonnet-5-5" : "sonnet",
+          "claude-sonnet-5-6" : "sonnet"
+        },
+        "allow_forced_degraded" : {
+
+        },
+        "callers" : {
+          "claude-code" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "native",
+              "codex",
+              "t3"
+            ]
+          },
+          "codex" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "codex",
+              "t3"
+            ]
+          }
+        },
+        "default_instance" : "claudeAgent",
+        "instance_by_model" : {
+          "gpt-5.6-luna" : "codex",
+          "gpt-5.6-sol" : "codex",
+          "gpt-5.6-terra" : "codex",
+          "gpt-6-astra" : "codex",
+          "gpt-6-luna" : "codex",
+          "gpt-6-sol" : "codex",
+          "gpt-6.1-sol" : "codex",
+          "gpt-6.2-astra" : "codex",
+          "gpt-6.2-sol" : "codex",
+          "gpt-6.3-astra" : "codex"
+        },
+        "models" : {
+          "claude-fable-5" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-1" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-2" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-haiku-4-5-20251001" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+
+              ]
+            }
+          },
+          "claude-haiku-5-5" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-5" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "gpt-5.6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-terra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-terra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-astra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.3-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          }
+        },
+        "roles" : {
+          "design" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "execution" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "t3:pi/default"
+          ],
+          "explore" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6-luna"
+            },
+            {
+              "effort" : "low",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "heavy" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            }
+          ],
+          "legal-review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "planning" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "research" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "standard" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6-luna"
+            }
+          ],
+          "verification" : [
+            {
+              "effort" : "low",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ]
+        },
+        "scoring" : {
+          "latency" : {
+            "claude-fable-5-2" : {
+              "_default" : 27,
+              "xhigh" : 72
+            },
+            "claude-opus-5-6" : {
+              "high" : 17,
+              "medium" : 11,
+              "xhigh" : 28
+            },
+            "claude-sonnet-5-6" : {
+              "high" : 18,
+              "low" : 9,
+              "medium" : 12,
+              "xhigh" : 43
+            },
+            "gpt-6-luna" : {
+              "high" : 13,
+              "medium" : 8,
+              "xhigh" : 18
+            },
+            "gpt-6.2-sol" : {
+              "high" : 19,
+              "low" : 9,
+              "medium" : 10,
+              "xhigh" : 46
+            },
+            "gpt-6.3-astra" : {
+              "high" : 22,
+              "medium" : 12,
+              "xhigh" : 52
+            }
+          },
+          "roles" : {
+            "design" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                }
+              }
+            },
+            "execution" : {
+              "floor" : 480,
+              "latency_limit" : 46,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "medium" : 490,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "t3:pi/default" : {
+                  "_default" : 0
+                }
+              }
+            },
+            "explore" : {
+              "floor" : 160,
+              "latency_limit" : 9,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "low" : 460
+                },
+                "gpt-6-luna" : {
+                  "medium" : 160
+                }
+              }
+            },
+            "heavy" : {
+              "floor" : 510,
+              "latency_limit" : 46,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                }
+              }
+            },
+            "legal-review" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "planning" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                }
+              }
+            },
+            "research" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                }
+              }
+            },
+            "review" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                }
+              }
+            },
+            "standard" : {
+              "floor" : 190,
+              "latency_limit" : 46,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "medium" : 490,
+                  "xhigh" : 570
+                },
+                "gpt-6-luna" : {
+                  "high" : 190,
+                  "xhigh" : 210
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                }
+              }
+            },
+            "verification" : {
+              "floor" : 360,
+              "latency_limit" : 46,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "medium" : 490,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "low" : 360,
+                  "medium" : 480,
+                  "xhigh" : 520
+                }
+              }
+            }
+          }
+        },
+        "thresholds" : {
+          "chatgpt_weekly_pct" : 85,
+          "fable_weekly_pct" : 75,
+          "prefer_expiring_quota" : false,
+          "session_pct" : 75,
+          "sonnet_weekly_pct" : 80,
+          "staleness_seconds" : 1200,
+          "weekly_pct" : 70
+        }
+      },
+      "symbol_name" : "leaf"
+    },
+    {
+      "detail" : "Best available model per role; no silent downgrades.",
+      "id" : "B0A5E000-0000-4000-A000-000000000003",
+      "name" : "Max Quality",
+      "rules" : {
+        "agent_model_aliases" : {
+          "claude-fable-5" : "fable",
+          "claude-fable-5-1" : "fable",
+          "claude-fable-5-2" : "fable",
+          "claude-haiku-4-5-20251001" : "haiku",
+          "claude-opus-5" : "opus",
+          "claude-opus-5-5" : "opus",
+          "claude-opus-5-6" : "opus",
+          "claude-sonnet-5" : "sonnet",
+          "claude-sonnet-5-5" : "sonnet",
+          "claude-sonnet-5-6" : "sonnet"
+        },
+        "allow_forced_degraded" : {
+          "design" : false,
+          "planning" : false,
+          "research" : false,
+          "review" : true
+        },
+        "callers" : {
+          "claude-code" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "native",
+              "codex",
+              "t3"
+            ]
+          },
+          "codex" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "codex",
+              "t3"
+            ]
+          }
+        },
+        "default_instance" : "claudeAgent",
+        "instance_by_model" : {
+          "gpt-5.6-luna" : "codex",
+          "gpt-5.6-sol" : "codex",
+          "gpt-5.6-terra" : "codex",
+          "gpt-6-astra" : "codex",
+          "gpt-6-luna" : "codex",
+          "gpt-6-sol" : "codex",
+          "gpt-6.1-sol" : "codex",
+          "gpt-6.2-astra" : "codex",
+          "gpt-6.2-sol" : "codex",
+          "gpt-6.3-astra" : "codex"
+        },
+        "models" : {
+          "claude-fable-5" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-1" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-2" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-haiku-4-5-20251001" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+
+              ]
+            }
+          },
+          "claude-haiku-5-5" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-5" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "gpt-5.6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-terra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-terra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-astra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.3-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          }
+        },
+        "roles" : {
+          "design" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "execution" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "explore" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6-luna"
+            }
+          ],
+          "heavy" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "legal-review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "planning" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "research" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "standard" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "verification" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ]
+        },
+        "scoring" : {
+          "latency" : {
+            "claude-fable-5-2" : {
+              "_default" : 27,
+              "xhigh" : 72
+            },
+            "claude-opus-5-6" : {
+              "high" : 17,
+              "medium" : 11,
+              "xhigh" : 28
+            },
+            "claude-sonnet-5-6" : {
+              "high" : 18,
+              "medium" : 12,
+              "xhigh" : 43
+            },
+            "gpt-6-luna" : {
+              "high" : 13
+            },
+            "gpt-6.2-sol" : {
+              "high" : 19,
+              "medium" : 10,
+              "xhigh" : 46
+            },
+            "gpt-6.3-astra" : {
+              "high" : 22,
+              "medium" : 12,
+              "xhigh" : 52
+            }
+          },
+          "roles" : {
+            "design" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "execution" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "explore" : {
+              "floor" : 190,
+              "latency_limit" : 13,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "medium" : 490
+                },
+                "gpt-6-luna" : {
+                  "high" : 190
+                }
+              }
+            },
+            "heavy" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "legal-review" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "planning" : {
+              "floor" : 580,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "research" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "review" : {
+              "floor" : 580,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "standard" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "verification" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            }
+          }
+        },
+        "thresholds" : {
+          "chatgpt_weekly_pct" : 90,
+          "fable_weekly_pct" : 97,
+          "prefer_expiring_quota" : true,
+          "session_pct" : 97,
+          "sonnet_weekly_pct" : 97,
+          "staleness_seconds" : 900,
+          "weekly_pct" : 95
+        }
+      },
+      "symbol_name" : "sparkles"
+    },
+    {
+      "detail" : "Keep Claude quota for judgment; write code on GPT.",
+      "id" : "B0A5E000-0000-4000-A000-000000000004",
+      "name" : "Offload Execution",
+      "rules" : {
+        "agent_model_aliases" : {
+          "claude-fable-5" : "fable",
+          "claude-fable-5-1" : "fable",
+          "claude-fable-5-2" : "fable",
+          "claude-haiku-4-5-20251001" : "haiku",
+          "claude-opus-5" : "opus",
+          "claude-opus-5-5" : "opus",
+          "claude-opus-5-6" : "opus",
+          "claude-sonnet-5" : "sonnet",
+          "claude-sonnet-5-5" : "sonnet",
+          "claude-sonnet-5-6" : "sonnet"
+        },
+        "allow_forced_degraded" : {
+
+        },
+        "callers" : {
+          "claude-code" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "native",
+              "codex",
+              "t3"
+            ]
+          },
+          "codex" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "codex",
+              "t3"
+            ]
+          }
+        },
+        "default_instance" : "claudeAgent",
+        "instance_by_model" : {
+          "gpt-5.6-luna" : "codex",
+          "gpt-5.6-sol" : "codex",
+          "gpt-5.6-terra" : "codex",
+          "gpt-6-astra" : "codex",
+          "gpt-6-luna" : "codex",
+          "gpt-6-sol" : "codex",
+          "gpt-6.1-sol" : "codex",
+          "gpt-6.2-astra" : "codex",
+          "gpt-6.2-sol" : "codex",
+          "gpt-6.3-astra" : "codex"
+        },
+        "models" : {
+          "claude-fable-5" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-1" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-2" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-haiku-4-5-20251001" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+
+              ]
+            }
+          },
+          "claude-haiku-5-5" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-5" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "gpt-5.6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-terra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-terra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-astra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.3-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          }
+        },
+        "roles" : {
+          "design" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "execution" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "t3:pi/default"
+          ],
+          "explore" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6-luna"
+            },
+            {
+              "effort" : "low",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "heavy" : [
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "legal-review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "planning" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "research" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "standard" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "verification" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ]
+        },
+        "scoring" : {
+          "latency" : {
+            "claude-fable-5-2" : {
+              "_default" : 27,
+              "xhigh" : 72
+            },
+            "claude-opus-5-6" : {
+              "high" : 17,
+              "medium" : 11,
+              "xhigh" : 28
+            },
+            "claude-sonnet-5-6" : {
+              "high" : 18,
+              "low" : 9,
+              "medium" : 12,
+              "xhigh" : 43
+            },
+            "gpt-6-luna" : {
+              "medium" : 8
+            },
+            "gpt-6.2-sol" : {
+              "high" : 19,
+              "medium" : 10,
+              "xhigh" : 46
+            },
+            "gpt-6.3-astra" : {
+              "high" : 22,
+              "medium" : 12,
+              "xhigh" : 52
+            }
+          },
+          "roles" : {
+            "design" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "execution" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                },
+                "t3:pi/default" : {
+                  "_default" : 0
+                }
+              }
+            },
+            "explore" : {
+              "floor" : 160,
+              "latency_limit" : 9,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "low" : 460
+                },
+                "gpt-6-luna" : {
+                  "medium" : 160
+                }
+              }
+            },
+            "heavy" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "legal-review" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "planning" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "research" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "review" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "standard" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "medium" : 490,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "verification" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            }
+          }
+        },
+        "thresholds" : {
+          "chatgpt_weekly_pct" : 90,
+          "fable_weekly_pct" : 80,
+          "prefer_expiring_quota" : false,
+          "session_pct" : 90,
+          "sonnet_weekly_pct" : 90,
+          "staleness_seconds" : 1200,
+          "weekly_pct" : 85
+        }
+      },
+      "symbol_name" : "arrow.left.arrow.right"
+    },
+    {
+      "detail" : "Balanced routing without Opus: GPT, Sonnet and Fable.",
+      "id" : "B0A5E000-0000-4000-A000-000000000005",
+      "name" : "Balanced (No Opus)",
+      "rules" : {
+        "agent_model_aliases" : {
+          "claude-fable-5" : "fable",
+          "claude-fable-5-1" : "fable",
+          "claude-fable-5-2" : "fable",
+          "claude-haiku-4-5-20251001" : "haiku",
+          "claude-opus-5" : "opus",
+          "claude-opus-5-5" : "opus",
+          "claude-opus-5-6" : "opus",
+          "claude-sonnet-5" : "sonnet",
+          "claude-sonnet-5-5" : "sonnet",
+          "claude-sonnet-5-6" : "sonnet"
+        },
+        "allow_forced_degraded" : {
+
+        },
+        "callers" : {
+          "claude-code" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "native",
+              "codex",
+              "t3"
+            ]
+          },
+          "codex" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "codex",
+              "t3"
+            ]
+          }
+        },
+        "default_instance" : "claudeAgent",
+        "instance_by_model" : {
+          "gpt-5.6-sol" : "codex",
+          "gpt-5.6-terra" : "codex",
+          "gpt-6-astra" : "codex",
+          "gpt-6-luna" : "codex",
+          "gpt-6-sol" : "codex",
+          "gpt-6.1-sol" : "codex",
+          "gpt-6.2-astra" : "codex",
+          "gpt-6.2-sol" : "codex",
+          "gpt-6.3-astra" : "codex"
+        },
+        "models" : {
+          "claude-fable-5" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-1" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-2" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-haiku-4-5-20251001" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+
+              ]
+            }
+          },
+          "claude-haiku-5-5" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-5" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "gpt-5.6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-terra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-terra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-astra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.3-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          }
+        },
+        "roles" : {
+          "design" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "xhigh",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "execution" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "t3:pi/default"
+          ],
+          "explore" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6-luna"
+            },
+            {
+              "effort" : "low",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "heavy" : [
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "xhigh",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "legal-review" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "planning" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "xhigh",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "research" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "xhigh",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "review" : [
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "standard" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "verification" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            "auto/claude-fable-5-2"
+          ]
+        },
+        "scoring" : {
+          "latency" : {
+            "claude-fable-5-2" : {
+              "_default" : 27,
+              "xhigh" : 72
+            },
+            "claude-sonnet-5-6" : {
+              "high" : 18,
+              "low" : 9,
+              "xhigh" : 43
+            },
+            "gpt-6-luna" : {
+              "medium" : 8
+            },
+            "gpt-6.2-sol" : {
+              "high" : 19,
+              "medium" : 10,
+              "xhigh" : 46
+            },
+            "gpt-6.3-astra" : {
+              "high" : 22,
+              "medium" : 12,
+              "xhigh" : 52
+            }
+          },
+          "roles" : {
+            "design" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-sonnet-5-6" : {
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "execution" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                },
+                "t3:pi/default" : {
+                  "_default" : 0
+                }
+              }
+            },
+            "explore" : {
+              "floor" : 160,
+              "latency_limit" : 9,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "low" : 460
+                },
+                "gpt-6-luna" : {
+                  "medium" : 160
+                }
+              }
+            },
+            "heavy" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-sonnet-5-6" : {
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "legal-review" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "planning" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-sonnet-5-6" : {
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "research" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-sonnet-5-6" : {
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "review" : {
+              "floor" : 510,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "standard" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "verification" : {
+              "floor" : 480,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            }
+          }
+        },
+        "thresholds" : {
+          "chatgpt_weekly_pct" : 90,
+          "fable_weekly_pct" : 80,
+          "session_pct" : 90,
+          "sonnet_weekly_pct" : 90,
+          "staleness_seconds" : 1200,
+          "weekly_pct" : 85
+        }
+      },
+      "symbol_name" : "scalemass"
+    },
+    {
+      "detail" : "Claude Max only. No Codex lanes; a Codex caller needs a T3 Claude lane.",
+      "id" : "B0A5E000-0000-4000-A000-000000000006",
+      "name" : "Claude Only",
+      "rules" : {
+        "agent_model_aliases" : {
+          "claude-fable-5" : "fable",
+          "claude-fable-5-1" : "fable",
+          "claude-fable-5-2" : "fable",
+          "claude-haiku-4-5-20251001" : "haiku",
+          "claude-opus-5" : "opus",
+          "claude-opus-5-5" : "opus",
+          "claude-opus-5-6" : "opus",
+          "claude-sonnet-5" : "sonnet",
+          "claude-sonnet-5-5" : "sonnet",
+          "claude-sonnet-5-6" : "sonnet"
+        },
+        "allow_forced_degraded" : {
+
+        },
+        "callers" : {
+          "claude-code" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "native",
+              "codex",
+              "t3"
+            ]
+          },
+          "codex" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "codex",
+              "t3"
+            ]
+          }
+        },
+        "default_instance" : "claudeAgent",
+        "instance_by_model" : {
+          "gpt-6-astra" : "codex"
+        },
+        "models" : {
+          "claude-fable-5" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-1" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-2" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-haiku-4-5-20251001" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+
+              ]
+            }
+          },
+          "claude-haiku-5-5" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-5" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "gpt-6-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-terra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          }
+        },
+        "roles" : {
+          "design" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "execution" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "explore" : [
+            {
+              "effort" : "low",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "heavy" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "legal-review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "planning" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "auto/claude-fable-5-2"
+          ],
+          "research" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            "auto/claude-fable-5-2",
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "standard" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "verification" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ]
+        },
+        "scoring" : {
+          "latency" : {
+            "claude-fable-5-2" : {
+              "_default" : 27,
+              "xhigh" : 72
+            },
+            "claude-opus-5-6" : {
+              "high" : 17,
+              "medium" : 11,
+              "xhigh" : 28
+            },
+            "claude-sonnet-5-6" : {
+              "high" : 18,
+              "low" : 9,
+              "xhigh" : 43
+            }
+          },
+          "roles" : {
+            "design" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            },
+            "execution" : {
+              "floor" : 540,
+              "latency_limit" : 43,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            },
+            "explore" : {
+              "floor" : 460,
+              "latency_limit" : 9,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "low" : 460
+                }
+              }
+            },
+            "heavy" : {
+              "floor" : 540,
+              "latency_limit" : 43,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            },
+            "legal-review" : {
+              "floor" : 580,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                }
+              }
+            },
+            "planning" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            },
+            "research" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            },
+            "review" : {
+              "floor" : 540,
+              "latency_limit" : 72,
+              "quality" : {
+                "claude-fable-5-2" : {
+                  "_default" : 580,
+                  "xhigh" : 590
+                },
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            },
+            "standard" : {
+              "floor" : 540,
+              "latency_limit" : 43,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            },
+            "verification" : {
+              "floor" : 540,
+              "latency_limit" : 43,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                }
+              }
+            }
+          }
+        },
+        "thresholds" : {
+          "chatgpt_weekly_pct" : 90,
+          "fable_weekly_pct" : 80,
+          "session_pct" : 90,
+          "sonnet_weekly_pct" : 90,
+          "staleness_seconds" : 1200,
+          "weekly_pct" : 85
+        }
+      },
+      "symbol_name" : "checkmark.seal"
+    },
+    {
+      "detail" : "Balanced without Fable: Opus leads, GPT takes over when Claude runs ahead of pace.",
+      "id" : "B0A5E000-0000-4000-A000-000000000007",
+      "name" : "Balanced (No Fable)",
+      "rules" : {
+        "agent_model_aliases" : {
+          "claude-fable-5" : "fable",
+          "claude-fable-5-1" : "fable",
+          "claude-fable-5-2" : "fable",
+          "claude-haiku-4-5-20251001" : "haiku",
+          "claude-opus-5" : "opus",
+          "claude-opus-5-5" : "opus",
+          "claude-opus-5-6" : "opus",
+          "claude-sonnet-5" : "sonnet",
+          "claude-sonnet-5-5" : "sonnet",
+          "claude-sonnet-5-6" : "sonnet"
+        },
+        "allow_forced_degraded" : {
+
+        },
+        "callers" : {
+          "claude-code" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "native",
+              "codex",
+              "t3"
+            ]
+          },
+          "codex" : {
+            "deny_candidates" : [
+
+            ],
+            "deny_instances" : [
+
+            ],
+            "routes" : [
+              "codex",
+              "t3"
+            ]
+          }
+        },
+        "default_instance" : "claudeAgent",
+        "instance_by_model" : {
+          "gpt-5.6-sol" : "codex",
+          "gpt-5.6-terra" : "codex",
+          "gpt-6-astra" : "codex",
+          "gpt-6-luna" : "codex",
+          "gpt-6-sol" : "codex",
+          "gpt-6.1-sol" : "codex",
+          "gpt-6.2-astra" : "codex",
+          "gpt-6.2-sol" : "codex",
+          "gpt-6.3-astra" : "codex"
+        },
+        "models" : {
+          "claude-fable-5" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-1" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-fable-5-2" : {
+            "effort" : {
+              "default_label" : "Adaptive (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-haiku-4-5-20251001" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+
+              ]
+            }
+          },
+          "claude-haiku-5-5" : {
+            "effort" : {
+              "default_label" : "Provider default",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-5" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-opus-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-5" : {
+            "effort" : {
+              "default_label" : "Default (high)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "claude-sonnet-5-6" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "gpt-5.6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-5.6-terra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-luna" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6-sol" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.1-terra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-astra" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.2-sol" : {
+            "effort" : {
+              "default_label" : "Default (low)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          },
+          "gpt-6.3-astra" : {
+            "effort" : {
+              "default_label" : "Default (medium)",
+              "levels" : [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "quota" : {
+              "label_contains" : "codex weekly",
+              "provider" : "chatgpt"
+            }
+          }
+        },
+        "roles" : {
+          "design" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "execution" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            "t3:pi/default"
+          ],
+          "explore" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6-luna"
+            },
+            {
+              "effort" : "low",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "heavy" : [
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "legal-review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "planning" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "research" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "review" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-opus-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            }
+          ],
+          "standard" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            }
+          ],
+          "verification" : [
+            {
+              "effort" : "high",
+              "id" : "auto/claude-sonnet-5-6"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.2-sol"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/gpt-6.3-astra"
+            },
+            {
+              "effort" : "medium",
+              "id" : "auto/claude-opus-5-6"
+            }
+          ]
+        },
+        "scoring" : {
+          "latency" : {
+            "claude-opus-5-6" : {
+              "high" : 17,
+              "medium" : 11,
+              "xhigh" : 28
+            },
+            "claude-sonnet-5-6" : {
+              "high" : 18,
+              "low" : 9,
+              "xhigh" : 43
+            },
+            "gpt-6-luna" : {
+              "medium" : 8
+            },
+            "gpt-6.2-sol" : {
+              "high" : 19,
+              "medium" : 10,
+              "xhigh" : 46
+            },
+            "gpt-6.3-astra" : {
+              "high" : 22,
+              "medium" : 12,
+              "xhigh" : 52
+            }
+          },
+          "roles" : {
+            "design" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "execution" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                },
+                "t3:pi/default" : {
+                  "_default" : 0
+                }
+              }
+            },
+            "explore" : {
+              "floor" : 160,
+              "latency_limit" : 9,
+              "quality" : {
+                "claude-sonnet-5-6" : {
+                  "low" : 460
+                },
+                "gpt-6-luna" : {
+                  "medium" : 160
+                }
+              }
+            },
+            "heavy" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "legal-review" : {
+              "floor" : 540,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "planning" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "research" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "review" : {
+              "floor" : 510,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "standard" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            },
+            "verification" : {
+              "floor" : 480,
+              "latency_limit" : 52,
+              "quality" : {
+                "claude-opus-5-6" : {
+                  "high" : 610,
+                  "medium" : 590,
+                  "xhigh" : 620
+                },
+                "claude-sonnet-5-6" : {
+                  "high" : 540,
+                  "xhigh" : 570
+                },
+                "gpt-6.2-sol" : {
+                  "high" : 510,
+                  "medium" : 480,
+                  "xhigh" : 520
+                },
+                "gpt-6.3-astra" : {
+                  "high" : 580,
+                  "medium" : 540,
+                  "xhigh" : 590
+                }
+              }
+            }
+          }
+        },
+        "thresholds" : {
+          "chatgpt_weekly_pct" : 90,
+          "fable_weekly_pct" : 80,
+          "session_pct" : 90,
+          "sonnet_weekly_pct" : 90,
+          "staleness_seconds" : 1200,
+          "weekly_pct" : 85
+        }
+      },
+      "symbol_name" : "scalemass"
+    }
+  ],
+  "schema_version" : 2
+}
